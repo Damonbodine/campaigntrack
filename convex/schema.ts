@@ -74,9 +74,15 @@ export default defineSchema({
     capacity: v.optional(v.union(v.literal("Under10K"), v.literal("From10Kto50K"), v.literal("From50Kto100K"), v.literal("From100Kto500K"), v.literal("From500Kto1M"), v.literal("Over1M"))),
     relationshipNotes: v.optional(v.string()),
     status: v.union(v.literal("Active"), v.literal("Inactive")),
+    // Household grouping (spouses/partners giving together). Optional so
+    // existing rows stay valid.
+    householdId: v.optional(v.id("households")),
+    // ID from the system a donor was imported from (Bloomerang, LGL, ...).
+    externalId: v.optional(v.string()),
     createdAt: v.number(),
   })
     .index("by_assignedOfficerId", ["assignedOfficerId"])
+    .index("by_householdId", ["householdId"])
     .index("by_cultivationStage", ["cultivationStage"])
     .index("by_donorTier", ["donorTier"])
     .index("by_status", ["status"])
@@ -121,12 +127,19 @@ export default defineSchema({
     isAnonymous: v.boolean(),
     acknowledgmentStatus: v.union(v.literal("Pending"), v.literal("Sent"), v.literal("NotRequired")),
     acknowledgmentDate: v.optional(v.string()),
+    acknowledgmentMethod: v.optional(v.union(v.literal("Print"), v.literal("Email"))),
+    acknowledgedById: v.optional(v.id("users")),
+    // Quid-pro-quo disclosure: value and description of any goods or services
+    // the donor received in return (a gala dinner, a premium).
+    goodsServicesValue: v.optional(v.number()),
+    goodsServicesDescription: v.optional(v.string()),
     receivedById: v.id("users"),
     notes: v.optional(v.string()),
     createdAt: v.number(),
   })
     .index("by_campaignId", ["campaignId"])
     .index("by_donorId", ["donorId"])
+    .index("by_giftDate", ["giftDate"])
     .index("by_pledgeId", ["pledgeId"])
     .index("by_campaignId_giftDate", ["campaignId", "giftDate"])
     .index("by_acknowledgmentStatus", ["acknowledgmentStatus"])
@@ -150,4 +163,68 @@ export default defineSchema({
     .index("by_loggedById", ["loggedById"])
     .index("by_donorId_campaignId", ["donorId", "campaignId"])
     .index("by_activityType", ["activityType"]),
+
+  households: defineTable({
+    name: v.string(),
+    // Formal: "Mr. and Mrs. Rivera". Informal: "Ana and Luis".
+    formalSalutation: v.optional(v.string()),
+    informalSalutation: v.optional(v.string()),
+    createdById: v.optional(v.id("users")),
+    createdAt: v.number(),
+  }),
+
+  // One row: the organization's letterhead, signer and letter wording.
+  orgSettings: defineTable({
+    legalName: v.optional(v.string()),
+    ein: v.optional(v.string()),
+    street: v.optional(v.string()),
+    city: v.optional(v.string()),
+    state: v.optional(v.string()),
+    zip: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    website: v.optional(v.string()),
+    signerName: v.optional(v.string()),
+    signerTitle: v.optional(v.string()),
+    replyToEmail: v.optional(v.string()),
+    ackSubject: v.optional(v.string()),
+    ackTemplate: v.optional(v.string()),
+    noGoodsText: v.optional(v.string()),
+    quidProQuoText: v.optional(v.string()),
+    inKindText: v.optional(v.string()),
+    receiptFooter: v.optional(v.string()),
+    statementSubject: v.optional(v.string()),
+    statementTemplate: v.optional(v.string()),
+    fiscalYearStartMonth: v.optional(v.number()),
+    upgradeThreshold: v.optional(v.number()),
+    updatedById: v.optional(v.id("users")),
+    updatedAt: v.number(),
+  }),
+
+  // Every email the app produces, sent or not.
+  outbox: defineTable({
+    to: v.string(),
+    subject: v.string(),
+    text: v.string(),
+    html: v.optional(v.string()),
+    replyTo: v.optional(v.string()),
+    kind: v.union(v.literal("GiftAcknowledgment"), v.literal("YearEndStatement"), v.literal("Other")),
+    status: v.union(
+      v.literal("Queued"),
+      v.literal("Sending"),
+      v.literal("Sent"),
+      v.literal("Logged"),
+      v.literal("Failed")
+    ),
+    donorId: v.optional(v.id("donors")),
+    giftId: v.optional(v.id("gifts")),
+    taxYear: v.optional(v.number()),
+    providerId: v.optional(v.string()),
+    error: v.optional(v.string()),
+    attempts: v.number(),
+    createdById: v.optional(v.id("users")),
+    createdAt: v.number(),
+    sentAt: v.optional(v.number()),
+  })
+    .index("by_status", ["status"])
+    .index("by_donorId", ["donorId"]),
 });
