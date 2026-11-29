@@ -10,7 +10,7 @@ export const listByDonor = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     if (currentUser.role === "BoardMember") return [];
     if (currentUser.role === "DevelopmentOfficer") {
       const donor = await ctx.db.get(args.donorId);
@@ -32,7 +32,7 @@ export const listByCampaign = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     if (currentUser.role === "BoardMember") return [];
     const activities = await ctx.db
       .query("cultivationActivities")
@@ -87,7 +87,7 @@ export const create = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role === "BoardMember") throw new Error("Unauthorized");
     if (currentUser.role === "DataEntry") throw new Error("Unauthorized");
     if (currentUser.role === "DevelopmentOfficer") {
@@ -148,7 +148,7 @@ export const update = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role === "BoardMember") throw new Error("Unauthorized");
     if (currentUser.role === "DataEntry") throw new Error("Unauthorized");
     const activity = await ctx.db.get(args.activityId);

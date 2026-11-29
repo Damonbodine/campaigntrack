@@ -83,11 +83,14 @@ export function PhaseProgressBar({ campaignId }: PhaseProgressBarProps) {
               const color = PHASE_PALETTE[idx % PHASE_PALETTE.length];
               return (
                 <Tooltip key={phase._id}>
-                  <TooltipTrigger asChild>
-                    <div
-                      className="relative overflow-hidden flex-shrink-0 cursor-default"
-                      style={{ width: `${widthPct}%` }}
-                    >
+                  <TooltipTrigger
+                    render={
+                      <div
+                        className="relative overflow-hidden flex-shrink-0 cursor-default"
+                        style={{ width: `${widthPct}%` }}
+                      />
+                    }
+                  >
                       {/* Background */}
                       <div className={cn("absolute inset-0 opacity-20", color)} />
                       {/* Fill */}
@@ -95,7 +98,6 @@ export function PhaseProgressBar({ campaignId }: PhaseProgressBarProps) {
                         className={cn("absolute inset-y-0 left-0 transition-all", color)}
                         style={{ width: `${raisedPct}%` }}
                       />
-                    </div>
                   </TooltipTrigger>
                   <TooltipContent side="top" className="bg-popover border-border">
                     <p className="font-semibold">{phase.name}</p>

@@ -10,7 +10,7 @@ export const listByCampaign = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     if (currentUser.role === "BoardMember") return [];
     const gifts = await ctx.db
       .query("gifts")
@@ -51,7 +51,7 @@ export const listByDonor = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     if (currentUser.role === "BoardMember") return [];
     if (currentUser.role === "DevelopmentOfficer") {
       const donor = await ctx.db.get(args.donorId);
@@ -73,7 +73,7 @@ export const listByPledge = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     if (currentUser.role === "BoardMember") return [];
     const pledge = await ctx.db.get(args.pledgeId);
     if (!pledge) return [];
@@ -124,7 +124,7 @@ export const create = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role === "BoardMember") throw new Error("Unauthorized");
     const giftId = await ctx.db.insert("gifts", {
       pledgeId: args.pledgeId,
@@ -204,7 +204,7 @@ export const updateAcknowledgment = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role === "BoardMember") throw new Error("Unauthorized");
     await ctx.db.patch(args.giftId, {
       acknowledgmentStatus: args.acknowledgmentStatus,

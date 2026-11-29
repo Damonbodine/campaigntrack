@@ -10,7 +10,7 @@ export const listByCampaign = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     if (currentUser.role === "BoardMember") return [];
     const pledges = await ctx.db
       .query("pledges")
@@ -51,7 +51,7 @@ export const listByDonor = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     if (currentUser.role === "BoardMember") return [];
     if (currentUser.role === "DevelopmentOfficer") {
       const donor = await ctx.db.get(args.donorId);
@@ -73,7 +73,7 @@ export const get = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return null;
+    if (!currentUser || currentUser.status !== "Active") return null;
     if (currentUser.role === "BoardMember") return null;
     const pledge = await ctx.db.get(args.pledgeId);
     if (!pledge) return null;
@@ -112,7 +112,7 @@ export const create = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role === "BoardMember") throw new Error("Unauthorized");
     const campaign = await ctx.db.get(args.campaignId);
     if (!campaign) throw new Error("Campaign not found");
@@ -166,7 +166,7 @@ export const update = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role === "BoardMember") throw new Error("Unauthorized");
     const pledge = await ctx.db.get(args.pledgeId);
     if (!pledge) throw new Error("Pledge not found");

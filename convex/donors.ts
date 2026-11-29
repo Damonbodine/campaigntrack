@@ -12,7 +12,7 @@ export const list = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     if (currentUser.role === "BoardMember") return [];
     let allDonors = await ctx.db.query("donors").take(100);
     if (currentUser.role === "DevelopmentOfficer") {
@@ -37,7 +37,7 @@ export const get = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return null;
+    if (!currentUser || currentUser.status !== "Active") return null;
     if (currentUser.role === "BoardMember") return null;
     const donor = await ctx.db.get(args.donorId);
     if (!donor) return null;
@@ -107,7 +107,7 @@ export const create = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role === "BoardMember") throw new Error("Unauthorized");
     const donorId = await ctx.db.insert("donors", {
       firstName: args.firstName,
@@ -195,7 +195,7 @@ export const update = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role === "BoardMember") throw new Error("Unauthorized");
     const donor = await ctx.db.get(args.donorId);
     if (!donor) throw new Error("Donor not found");
