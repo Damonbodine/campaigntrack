@@ -10,7 +10,7 @@ export const listByCampaign = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     return await ctx.db
       .query("milestones")
       .withIndex("by_campaignId", (q) => q.eq("campaignId", args.campaignId))
@@ -45,7 +45,7 @@ export const create = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role !== "CampaignDirector") throw new Error("Unauthorized");
     const milestoneId = await ctx.db.insert("milestones", {
       campaignId: args.campaignId,
@@ -94,7 +94,7 @@ export const update = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role !== "CampaignDirector") throw new Error("Unauthorized");
     const { milestoneId, ...fields } = args;
     const updates: Record<string, unknown> = {};

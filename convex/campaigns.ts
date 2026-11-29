@@ -10,7 +10,7 @@ export const list = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     return await ctx.db.query("campaigns").take(100);
   },
 });
@@ -24,7 +24,7 @@ export const get = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return null;
+    if (!currentUser || currentUser.status !== "Active") return null;
     return await ctx.db.get(args.campaignId);
   },
 });
@@ -57,7 +57,7 @@ export const create = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role !== "CampaignDirector") throw new Error("Unauthorized: only Campaign Directors can create campaigns");
     const campaignId = await ctx.db.insert("campaigns", {
       name: args.name,
@@ -108,7 +108,7 @@ export const update = mutation({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) throw new Error("User not found");
+    if (!currentUser || currentUser.status !== "Active") throw new Error("User not found");
     if (currentUser.role !== "CampaignDirector") throw new Error("Unauthorized: only Campaign Directors can update campaigns");
     const { campaignId, ...fields } = args;
     const updates: Record<string, unknown> = {};

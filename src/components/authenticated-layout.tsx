@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useAuth } from "@clerk/nextjs";
-import { useMutation } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { redirect } from "next/navigation";
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
@@ -18,6 +18,7 @@ interface AuthenticatedLayoutProps {
 export default function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
   const { isSignedIn, isLoaded } = useAuth();
   const upsertCurrentUser = useMutation(api.users.upsertCurrentUser);
+  const currentUser = useQuery(api.users.getCurrentUser, isSignedIn ? {} : "skip");
 
   useEffect(() => {
     if (isSignedIn) {
@@ -38,6 +39,20 @@ export default function AuthenticatedLayout({ children }: AuthenticatedLayoutPro
 
   if (!isSignedIn) {
     redirect("/sign-in");
+  }
+
+  if (currentUser && currentUser.status !== "Active") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-6">
+        <div className="flex max-w-sm flex-col items-center gap-4 text-center">
+          <p className="text-base font-semibold text-foreground">Waiting for access</p>
+          <p className="text-sm text-muted-foreground">
+            Your account is set up. A Campaign Director needs to activate it before you can see campaign data.
+          </p>
+          <UserButton />
+        </div>
+      </div>
+    );
   }
 
   return (

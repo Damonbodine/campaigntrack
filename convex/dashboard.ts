@@ -10,7 +10,7 @@ export const getStats = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return null;
+    if (!currentUser || currentUser.status !== "Active") return null;
     if (currentUser.role === "BoardMember") return null;
     const campaign = await ctx.db.get(args.campaignId);
     if (!campaign) return null;
@@ -80,7 +80,7 @@ export const getBoardView = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return null;
+    if (!currentUser || currentUser.status !== "Active") return null;
     const campaign = await ctx.db.get(args.campaignId);
     if (!campaign) return null;
     const allGifts = await ctx.db
@@ -174,7 +174,7 @@ export const getRecentGifts = query({
       .query("users")
       .withIndex("by_clerkId", (q) => q.eq("clerkId", identity.tokenIdentifier))
       .unique();
-    if (!currentUser) return [];
+    if (!currentUser || currentUser.status !== "Active") return [];
     const limit = args.limit ?? 5;
     const gifts = await ctx.db
       .query("gifts")
