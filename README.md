@@ -11,7 +11,7 @@ Built with Next.js 16 (App Router), Clerk for sign-in, and Convex for the databa
 - **BoardMember:** dashboard and campaign progress.
 - **DataEntry:** records gifts and pledges.
 
-npx convex run users:activateDirector '{"email":"you@yourorg.org"}' --prod
+New sign-ups get an inactive DataEntry account and see a "Waiting for access" screen until a Campaign Director activates them on the Users page.
 
 ## Local development
 
@@ -33,7 +33,7 @@ npm run dev
 3. **Vercel:** set the variables in `.env.example` for Production, pointing at the production Convex URL and the `pk_live_`/`sk_live_` Clerk keys.
 4. **First admin:** sign in once on the live site, then activate yourself from the CLI:
    ```bash
-   New sign-ups get an inactive DataEntry account and see a "Waiting for access" screen until a Campaign Director activates them on the Users page.
+   npx convex run users:activateDirector '{"email":"you@yourorg.org"}' --prod
    ```
    After that, manage everyone else from the app.
 
