@@ -14,6 +14,10 @@ import {
   UserCog,
   Thermometer,
   ChevronRight,
+  Sunrise,
+  MailCheck,
+  Inbox,
+  Database,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -31,16 +35,20 @@ import { UserButton } from "@clerk/nextjs";
 
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Today", href: "/today", icon: Sunrise },
   { label: "Donors", href: "/donors", icon: Users },
   { label: "Pipeline", href: "/donors/pipeline", icon: KanbanSquare },
   { label: "Pledges", href: "/pledges", icon: ScrollText },
   { label: "Gifts", href: "/gifts", icon: Gift },
+  { label: "Acknowledgments", href: "/acknowledgments", icon: MailCheck },
   { label: "Activities", href: "/activities", icon: CalendarCheck },
 ];
 
 const SECONDARY_NAV = [
   { label: "Reports", href: "/reports", icon: BarChart3 },
   { label: "Board View", href: "/thermometer", icon: Thermometer },
+  { label: "Outbox", href: "/outbox", icon: Inbox },
+  { label: "Import & Export", href: "/data", icon: Database },
   { label: "Users", href: "/users", icon: UserCog },
   { label: "Settings", href: "/settings", icon: Settings },
 ];

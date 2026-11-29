@@ -16,7 +16,9 @@ import type * as dashboard from "../dashboard.js";
 import type * as donors from "../donors.js";
 import type * as exporter from "../exporter.js";
 import type * as gifts from "../gifts.js";
+import type * as households from "../households.js";
 import type * as importer from "../importer.js";
+import type * as insights from "../insights.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_dedupe from "../lib/dedupe.js";
 import type * as lib_email from "../lib/email.js";
@@ -28,6 +30,7 @@ import type * as outbox from "../outbox.js";
 import type * as pledges from "../pledges.js";
 import type * as seed from "../seed.js";
 import type * as statements from "../statements.js";
+import type * as today from "../today.js";
 import type * as users from "../users.js";
 
 import type {
@@ -45,7 +48,9 @@ declare const fullApi: ApiFromModules<{
   donors: typeof donors;
   exporter: typeof exporter;
   gifts: typeof gifts;
+  households: typeof households;
   importer: typeof importer;
+  insights: typeof insights;
   "lib/auth": typeof lib_auth;
   "lib/dedupe": typeof lib_dedupe;
   "lib/email": typeof lib_email;
@@ -57,6 +62,7 @@ declare const fullApi: ApiFromModules<{
   pledges: typeof pledges;
   seed: typeof seed;
   statements: typeof statements;
+  today: typeof today;
   users: typeof users;
 }>;
 

@@ -37,4 +37,22 @@ npm run dev
    ```
    After that, manage everyone else from the app.
 
+## Weekly workflow
+
+- **Today:** one call list. Lapsed donors (LYBUNT, SYBUNT), pledges due or behind, first gifts to thank, letters waiting, upgrade candidates. Log a call in one tap.
+- **Acknowledgments:** pick pending gifts, preview the letters, print or email them, mark them sent. Year-end statements per donor or for the whole year.
+- **Settings > Organization & letters:** legal name, EIN, signer and the letter wording. Merge fields like `{{firstName}}` fill in per gift. The standard wording is a starting point; have your own advisor review it.
+- **Import & Export:** bring donors and gifts in from a CSV (Bloomerang, Little Green Light and DonorPerfect headers are recognized), with duplicate checks before anything is written. Directors can export everything back out.
+
+## Email (optional)
+
+Letters can go out by email through [Resend](https://resend.com). Set both on the Convex deployment:
+
+```bash
+npx convex env set RESEND_API_KEY re_... --prod
+npx convex env set EMAIL_FROM "Your Org <gifts@yourorg.org>" --prod
+```
+
+Without them, every email is still recorded on the Outbox page as "Logged", so you can see what would have gone out. `EMAIL_FROM` must be on a domain you verified in Resend.
+
 Sample data for a dev deployment (skips if users exist): `npx convex run seed:seedDatabase`.

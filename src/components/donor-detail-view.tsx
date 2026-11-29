@@ -11,6 +11,8 @@ import { formatCurrency, formatDate, formatEnum } from "@/lib/utils";
 import { PledgeTable } from "./pledge-table";
 import { GiftTable } from "./gift-table";
 import { ActivityTimeline } from "./activity-timeline";
+import { DonorGivingSummary } from "./donor-giving-summary";
+import { HouseholdCard } from "./household-card";
 import { useActiveCampaign } from "@/hooks/use-campaign";
 import { Mail, Phone, MapPin, User, Building2 } from "lucide-react";
 
@@ -108,6 +110,10 @@ export function DonorDetailView({ donorId }: DonorDetailViewProps) {
           </div>
         </CardContent>
       </Card>
+
+      {/* Lifetime giving + household */}
+      <DonorGivingSummary donorId={donorId} />
+      <HouseholdCard donor={donor} />
 
       {/* Capacity */}
       {donor.capacity && (

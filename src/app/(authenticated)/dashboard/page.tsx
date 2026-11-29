@@ -5,6 +5,7 @@ import { DashboardStatsRow } from "@/components/dashboard-stats-row";
 import { CampaignThermometer } from "@/components/campaign-thermometer";
 import { PhaseProgressBar } from "@/components/phase-progress-bar";
 import { RecentGiftsTable } from "@/components/recent-gifts-table";
+import { TodaySummaryCard } from "@/components/today-list";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -40,6 +41,7 @@ export default function DashboardPage() {
           <p className="text-sm text-muted-foreground">{campaign.name}</p>
         )}
       </div>
+      <TodaySummaryCard />
       <DashboardStatsRow campaignId={campaignId} />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="flex justify-center">
