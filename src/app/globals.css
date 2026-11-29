@@ -129,3 +129,33 @@
     @apply font-sans;
   }
 }
+/* ---------- Print: letters and statements ---------- */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.6in 0.7in;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    border-radius: 0 !important;
+  }
+  .print-break {
+    break-after: page;
+    page-break-after: always;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

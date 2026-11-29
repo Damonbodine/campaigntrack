@@ -5,6 +5,7 @@ import { useActiveCampaign } from "@/hooks/use-campaign";
 import { CampaignForm } from "@/components/campaign-form";
 import { PhaseForm } from "@/components/phase-form";
 import { MilestoneForm } from "@/components/milestone-form";
+import { OrgSettingsForm } from "@/components/org-settings-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -37,15 +38,20 @@ export default function SettingsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-foreground">Settings</h1>
-        <p className="text-sm text-muted-foreground">Configure campaigns, phases, and milestones</p>
+        <p className="text-sm text-muted-foreground">Configure your organization, letters, campaigns, phases and milestones</p>
       </div>
 
-      <Tabs defaultValue="campaigns" className="w-full">
-        <TabsList className="bg-card border border-border">
+      <Tabs defaultValue="organization" className="w-full">
+        <TabsList className="bg-card border border-border max-w-full overflow-x-auto">
+          <TabsTrigger value="organization">Organization &amp; letters</TabsTrigger>
           <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
           <TabsTrigger value="phases">Phases</TabsTrigger>
           <TabsTrigger value="milestones">Milestones</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="organization" className="mt-4">
+          <OrgSettingsForm />
+        </TabsContent>
 
         <TabsContent value="campaigns" className="mt-4 space-y-4">
           <div className="flex justify-end">

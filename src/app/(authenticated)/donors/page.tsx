@@ -4,11 +4,11 @@ import { useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { DonorForm } from "@/components/donor-form";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
-import { UserPlus } from "lucide-react";
+import { UserPlus, Upload } from "lucide-react";
 import Link from "next/link";
 import { formatCurrency, formatEnum } from "@/lib/utils";
 
@@ -23,10 +23,16 @@ export default function DonorsPage() {
           <h1 className="text-2xl font-bold text-foreground">Donors</h1>
           <p className="text-sm text-muted-foreground">Manage and track all campaign donors</p>
         </div>
-        <Button onClick={() => setShowForm(true)}>
-          <UserPlus className="h-4 w-4 mr-2" />
-          Add Donor
-        </Button>
+        <div className="flex items-center gap-2">
+          <Link href="/data" className={buttonVariants({ variant: "outline" })}>
+            <Upload className="h-4 w-4 mr-2" />
+            Import
+          </Link>
+          <Button onClick={() => setShowForm(true)}>
+            <UserPlus className="h-4 w-4 mr-2" />
+            Add Donor
+          </Button>
+        </div>
       </div>
 
       {donors === undefined ? (
