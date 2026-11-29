@@ -14,7 +14,10 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatCurrency, formatDate, formatEnum, cn } from "@/lib/utils";
+import { formatCurrency, formatEnum, cn } from "@/lib/utils";
+import { formatIsoDate } from "@/lib/dates";
+import Link from "next/link";
+import { FileText } from "lucide-react";
 
 interface GiftTableProps {
   campaignId: Id<"campaigns">;
@@ -58,6 +61,7 @@ export function GiftTable({ campaignId, donorId }: GiftTableProps) {
                 <TableHead>Type</TableHead>
                 <TableHead>Designation</TableHead>
                 <TableHead>Acknowledgment</TableHead>
+                <TableHead className="w-10"><span className="sr-only">Letter</span></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -70,7 +74,7 @@ export function GiftTable({ campaignId, donorId }: GiftTableProps) {
                     {formatCurrency(gift.amount)}
                   </TableCell>
                   <TableCell className="text-muted-foreground text-sm">
-                    {formatDate(gift.giftDate)}
+                    {formatIsoDate(gift.giftDate)}
                   </TableCell>
                   <TableCell>
                     <Badge variant="outline" className="text-xs">{formatEnum(gift.giftType)}</Badge>
@@ -85,6 +89,16 @@ export function GiftTable({ campaignId, donorId }: GiftTableProps) {
                     >
                       {formatEnum(gift.acknowledgmentStatus)}
                     </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <Link
+                      href={`/print/letters?gifts=${gift._id}`}
+                      className="inline-flex text-muted-foreground hover:text-primary"
+                      aria-label="Acknowledgment letter"
+                      title="Acknowledgment letter"
+                    >
+                      <FileText className="h-4 w-4" />
+                    </Link>
                   </TableCell>
                 </TableRow>
               ))}

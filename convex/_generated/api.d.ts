@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as acknowledgments from "../acknowledgments.js";
 import type * as campaignPhases from "../campaignPhases.js";
 import type * as campaigns from "../campaigns.js";
 import type * as cultivationActivities from "../cultivationActivities.js";
@@ -24,6 +25,7 @@ import type * as orgSettings from "../orgSettings.js";
 import type * as outbox from "../outbox.js";
 import type * as pledges from "../pledges.js";
 import type * as seed from "../seed.js";
+import type * as statements from "../statements.js";
 import type * as users from "../users.js";
 
 import type {
@@ -33,6 +35,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  acknowledgments: typeof acknowledgments;
   campaignPhases: typeof campaignPhases;
   campaigns: typeof campaigns;
   cultivationActivities: typeof cultivationActivities;
@@ -49,6 +52,7 @@ declare const fullApi: ApiFromModules<{
   outbox: typeof outbox;
   pledges: typeof pledges;
   seed: typeof seed;
+  statements: typeof statements;
   users: typeof users;
 }>;
 
